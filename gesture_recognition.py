@@ -5,7 +5,8 @@ import subprocess
 import threading
 import time
 import math
-from random_forest import RandomForest
+from random_forest import RandomForest, DecisionTree, DecisionTreeNode
+
 
 # MediaPipe 初始化
 mpHands = mp.solutions.hands
@@ -25,11 +26,11 @@ model = None
 
 # 手势类别映射
 GESTURE_NAMES = {
-    0: "手势0",
-    1: "手势1", 
-    2: "手势2",
-    3: "手势3",
-    4: "手势4"
+    0: "0:Five fingers open",
+    1: "1:One", 
+    2: "2:Two",
+    3: "3:OK",
+    4: "4:Five fingers clenched"
 }
 
 # 特征归一化的参考范围
